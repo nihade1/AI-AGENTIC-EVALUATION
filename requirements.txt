@@ -1,0 +1,9 @@
+langgraph              
+langchain              
+langchain-community    
+langchain-ollama       
+langchain-chroma       
+chromadb               
+pypdf                  
+pandas                 
+gradio                 

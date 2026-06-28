@@ -1,0 +1,18 @@
+# ===== Fichiers à NE PAS envoyer sur GitHub =====
+
+# Environnements virtuels Python (très lourds, se recréent avec requirements.txt)
+venv/
+.venv/
+env/
+
+# Cache Python
+__pycache__/
+*.pyc
+
+# Base vectorielle Chroma (se régénère à partir des documents)
+chroma_db/
+*.sqlite3
+
+# Fichiers système Windows / Mac
+Thumbs.db
+.DS_Store
