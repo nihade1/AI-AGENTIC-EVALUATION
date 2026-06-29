@@ -7,8 +7,8 @@ from langgraph.graph.message import add_messages
 from langgraph.prebuilt import ToolNode
 from langgraph.checkpoint.memory import MemorySaver
 
-import config
-from tools import TOOLS
+from . import config
+from .tools import TOOLS
 
 # --- Deux usages du LLM ---
 # 1) un LLM "avec outils" pour le nœud agent (il peut décider d'appeler un outil)
@@ -141,7 +141,7 @@ def ask(app, question, thread_id="demo"):
 
 
 # ============================================================
-#  DÉMO (lancée avec : python graph.py)
+#  DÉMO (lancée avec : python -m src.graph)
 # ============================================================
 if __name__ == "__main__":
     import sys

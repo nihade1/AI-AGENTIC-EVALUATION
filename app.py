@@ -13,8 +13,8 @@ puis ouvrir l'adresse affichée (http://127.0.0.1:7860) dans le navigateur.
 import gradio as gr
 import pandas as pd
 
-from graph import build_agent, ask
-from evaluation import (
+from src.graph import build_agent, ask
+from evaluation.evaluate import (
     QUESTIONS_SIMPLES,
     QUESTIONS_COMPLEXES,
     poser_question,

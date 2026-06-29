@@ -1,7 +1,8 @@
 import os
 
 # --- Dossiers (calculés automatiquement à partir de l'emplacement de ce fichier) ---
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# Ce fichier est dans src/, donc la racine du projet est le dossier parent.
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(BASE_DIR, "data")          # où sont les PDF
 CHROMA_DIR = os.path.join(BASE_DIR, "chroma_db")   # où sera stockée la base vectorielle
 

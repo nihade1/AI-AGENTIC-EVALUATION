@@ -13,8 +13,8 @@ Les résultats sont enregistrés dans :
   - resultats_evaluation.csv  (données brutes)
 
 Usage :
-    python evaluation.py        -> lance les 20 questions (long : ~1h sur CPU)
-    python evaluation.py 1      -> lance seulement 1 question simple + 1 complexe (test rapide)
+    python -m evaluation.evaluate     -> lance les 20 questions (long : ~1h sur CPU)
+    python -m evaluation.evaluate 1   -> lance seulement 1 question simple + 1 complexe (test rapide)
 """
 import csv
 import os
@@ -26,8 +26,10 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 from langchain_core.messages import HumanMessage, ToolMessage
 
-import config
-from graph import build_agent
+from src.graph import build_agent
+
+# Les résultats sont écrits dans ce dossier (evaluation/), à côté de ce script.
+RESULTS_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # ------------------------------------------------------------------
 # Les 20 questions de test
@@ -96,13 +98,13 @@ def poser_question(app, question, numero):
 # ------------------------------------------------------------------
 def sauvegarder_resultats(resultats):
     """Écrit les résultats dans resultats_evaluation.csv et .md. Renvoie (md, csv)."""
-    chemin_csv = os.path.join(config.BASE_DIR, "resultats_evaluation.csv")
+    chemin_csv = os.path.join(RESULTS_DIR, "resultats_evaluation.csv")
     with open(chemin_csv, "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(f, fieldnames=["numero", "type", "question", "temps_s", "sources", "reponse"])
         writer.writeheader()
         writer.writerows(resultats)
 
-    chemin_md = os.path.join(config.BASE_DIR, "resultats_evaluation.md")
+    chemin_md = os.path.join(RESULTS_DIR, "resultats_evaluation.md")
     with open(chemin_md, "w", encoding="utf-8") as f:
         f.write("# Résultats de l'évaluation\n\n")
         f.write("| # | Type | Question | Temps (s) | Documents récupérés |\n")

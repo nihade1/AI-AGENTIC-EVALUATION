@@ -1,7 +1,7 @@
 from langchain_ollama import OllamaEmbeddings
 from langchain_chroma import Chroma
 
-import config
+from . import config
 
 
 def get_vectorstore():

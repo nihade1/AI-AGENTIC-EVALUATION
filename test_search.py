@@ -23,7 +23,6 @@ vectorstore = Chroma(
     collection_name=config.COLLECTION_NAME,
 )
 
-# Quelques questions de test (en ANGLAIS, car nos documents sont en anglais).
 questions = [
     "What is Amazon S3?",
     "How does Elastic Load Balancing distribute traffic?",

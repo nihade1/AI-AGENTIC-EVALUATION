@@ -1,6 +1,6 @@
 from langchain_core.tools import tool
 
-from retriever import get_retriever
+from .retriever import get_retriever
 
 # On prépare le retriever une seule fois (réutilisé à chaque appel de l'outil).
 _retriever = get_retriever()

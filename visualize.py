@@ -2,8 +2,8 @@ import os
 import sys
 sys.stdout.reconfigure(encoding="utf-8")
 
-import config
-from graph import build_agent
+from src import config
+from src.graph import build_agent
 
 app = build_agent()
 graphe = app.get_graph()
